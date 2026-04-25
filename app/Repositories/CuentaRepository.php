@@ -51,8 +51,11 @@ class CuentaRepository
         $response = Http::withHeaders($this->headers())
             ->post($this->url, $datos);
         $data = $response->json();
-        return !empty($data) ? $data[0] : null;
-    }
+        if (empty($data)) {
+            return $datos;
+        }
+        return is_array($data) && isset($data[0]) ? $data[0] : $data;
+    }   
 
     public function actualizar(string $id, array $datos)
     {
